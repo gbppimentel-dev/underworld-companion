@@ -1,29 +1,32 @@
-# Changelog
+# changelog
 
 ## [1.12] — 2026-11-15
 
-First public release of Underworld Companion for the validated AYN Thor / GameNative / Hades I configuration.
+first public release for the tested AYN Thor / GameNative / Hades I configuration.
 
-### Included
+### what's included
 
-- Live Run dashboard, adaptive boon routes and contextual offer guidance.
-- People, gifts, keepsakes, companions and completion/progression trackers.
-- Distinct loading, pre-save menu, House, run, dialogue and pause states.
-- Offline library, local plans, controller navigation and live input display.
-- APK-native detection, verified setup, repair, removal and original-file backups.
-- Dynamic Wine-user path, controller-device and Cocoon Hades-entry discovery.
+- **run dashboard:** live state, adaptive boon routes and contextual offer guidance.
+- **completion:** people, gifts, keepsakes, companions and progression trackers.
+- **game phases:** loading, pre-save menu, House, run, conversation and pause views.
+- **offline tools:** boon library, local plans, controller navigation and live input display.
+- **setup:** APK-native detection, verified installation, repair, removal and original-file backups.
+- **discovery:** dynamic Wine-user path, controller-device and Cocoon Hades-entry detection.
 
-### Installer fixes
+### installer fixes
 
-- Avoid the Android shell's predefined `hash` alias during file verification.
-- Exclude closed Maintenance controls from controller selection.
-- Preserve GameNative ownership for writable mod/live-data directories.
-- Parse recorded installation hashes as data and retain protections for unknown changes.
+- **file verification:** avoid Android's predefined `hash` alias.
+- **controller navigation:** exclude closed Maintenance controls.
+- **file ownership:** preserve GameNative ownership for writable mod/live-data directories.
+- **managed records:** parse installation hashes as data and retain protections for unknown changes.
 
-### Validation
+### what was tested
 
-Clean companion data/original-file setup, removal, reinstall, repair and active-game protection were checked on the development Thor. Installer operations left the source save/profile files unchanged. The private bridge, actual Hades live frames, controller reader, playtime and preference preservation were checked independently of the old global helpers.
+- **installer round trip:** clean companion data/original-file setup, removal, reinstall, repair and active-game protection on the development Thor.
+- **source saves:** unchanged by installer operations.
+- **independent link:** private bridge, real Hades frames, controller reader and Cocoon playtime checked with the old global helpers isolated.
+- **final update:** existing preferences retained; signed APK runtime payload matches the device-tested candidate.
 
-The signed APK's runtime payload matches the device-tested candidate. Other firmware/game builds remain unverified; see [Compatibility](docs/COMPATIBILITY.md).
+**compatibility:** other firmware/game builds remain unverified. see [compatibility](docs/COMPATIBILITY.md).
 
 [1.12]: https://github.com/gbppimentel-dev/underworld-companion/releases/tag/v1.12

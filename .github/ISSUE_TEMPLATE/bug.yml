@@ -1,31 +1,31 @@
-name: Bug report
-description: Report a problem with the companion or game link.
-title: "[Bug] "
+name: bug report
+description: report a problem with the companion or game link.
+title: "[bug] "
 labels: [bug]
 body:
   - type: input
     id: version
     attributes:
-      label: Companion version
+      label: companion version
       placeholder: v1.12
     validations:
       required: true
   - type: textarea
     id: environment
     attributes:
-      label: Device and game build
-      description: Include Thor firmware, Android, GameNative and Hades versions.
+      label: device and game build
+      description: include Thor firmware, Android, GameNative and Hades versions.
     validations:
       required: true
   - type: textarea
     id: reproduction
     attributes:
-      label: What happened?
-      description: Include steps, expected result and the exact message or visible engine ID.
+      label: what happened?
+      description: include steps, expected result and the exact message or visible engine ID.
     validations:
       required: true
   - type: textarea
     id: screenshots
     attributes:
-      label: Screenshots or additional context
-      description: Do not attach private saves, account details or original game binaries.
+      label: screenshots or additional context
+      description: do not attach private saves, account details or original game binaries.

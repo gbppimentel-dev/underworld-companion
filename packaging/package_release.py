@@ -65,6 +65,7 @@ def main():
     if signed != apk:
         shutil.copy2(apk, signed)
     shutil.copy2(signed, stage / signed.name)
+    shutil.copy2(BASE / 'packaging/QUICK-START.md', stage / 'READ-ME-FIRST.md')
     shutil.copy2(BASE / 'packaging/QUICK-START.txt', stage / 'READ-ME-FIRST.txt')
     for filename in ['LICENSE', 'THIRD_PARTY_NOTICES.md']:
         shutil.copy2(BASE / filename, stage / filename)

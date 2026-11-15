@@ -1,5 +1,5 @@
 blank_issues_enabled: false
 contact_links:
-  - name: Setup and compatibility
+  - name: setup & compatibility
     url: https://github.com/gbppimentel-dev/underworld-companion/blob/main/docs/SETUP.md
-    about: Installation, repair, removal and supported builds.
+    about: installation, repair, removal and supported builds.

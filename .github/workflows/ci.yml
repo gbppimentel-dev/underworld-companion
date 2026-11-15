@@ -1,4 +1,4 @@
-name: Checks
+name: checks
 on:
   push:
   pull_request:
@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   checks:
-    name: Tests and Android build
+    name: tests & Android build
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -27,23 +27,23 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
-      - name: Install test runtime
+      - name: install test runtime
         run: python -m pip install -r requirements-test.txt
-      - name: Check source publication boundaries
+      - name: check publication files
         run: python tests/publication-audit.py
-      - name: Check UI state and original assets
+      - name: check UI state & assets
         run: |
           node tests/ui-state.cjs
           python tests/asset-audit.py
-      - name: Check exporter and portable setup
+      - name: check exporter & setup
         run: |
           python tests/exporter-state.py
           python tests/portable-setup.py
           python tests/portable-metadata.py
-      - name: Install Android SDK components
+      - name: install Android SDK components
         run: |
           SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
           yes | "$SDKMANAGER" --licenses >/dev/null || true
           "$SDKMANAGER" 'platforms;android-36' 'build-tools;36.0.0'
-      - name: Compile unsigned Android artifact
+      - name: compile unsigned APK
         run: python build.py

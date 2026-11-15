@@ -1,11 +1,11 @@
-## Change
+## what changed
 
-Describe the user-visible behavior and why it is needed.
+**behavior:** describe what users will see and why it helps.
 
-## Validation
+## checks
 
-List relevant tests, device/game configuration and screenshots for layout changes.
+**tested with:** list relevant tests and the device/game configuration. include screenshots for layout changes.
 
-## Compatibility
+## compatibility
 
-Describe any runtime, installer, game-file or hidden-content behavior that changed.
+**affected areas:** describe any runtime, installer, game-file or hidden-content behavior that changed.

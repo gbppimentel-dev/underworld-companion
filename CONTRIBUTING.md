@@ -1,8 +1,11 @@
-# Contributing
+# contributing
 
-Start with a [bug, enhancement or compatibility report](https://github.com/gbppimentel-dev/underworld-companion/issues/new/choose). For a compatibility issue, include the exact firmware, Android, GameNative and game versions. Do not upload original game binaries or private saves.
+start with a [bug, enhancement or compatibility report](https://github.com/gbppimentel-dev/underworld-companion/issues/new/choose).
 
-## Local checks
+- **compatibility issue:** include exact Thor firmware, Android, GameNative and Hades versions.
+- **attachments:** screenshots help; original game binaries and private saves don't belong in the repository.
+
+## local checks
 
 ```sh
 python3 -m pip install -r requirements-test.txt
@@ -14,17 +17,21 @@ python3 tests/portable-metadata.py
 python3 tests/publication-audit.py
 ```
 
-With the Android SDK/JDK configured, run `python3 build.py` for an unsigned compile check. See [Building](docs/BUILDING.md).
+**Android build:** configure the SDK/JDK, then run `python3 build.py` for an unsigned compile check. see [building](docs/BUILDING.md).
 
-## Changes
+## making changes
 
-- Keep game integration read-only with respect to source saves and progression.
-- Preserve setup hash checks, running-game guards, verified backups and rollback behavior.
-- Add a meaningful fixture or regression for changed state/rules. Use synthetic data; never commit a personal snapshot or save.
-- Test layout changes at the Thor bottom-screen viewport of 538×468 CSS pixels.
-- Keep hidden content clearly labelled and separate from actual discovery/ownership.
-- Describe the user-visible behavior, validation and any compatibility limit in a pull request.
+- **source data:** keep source saves and progression read-only.
+- **installer:** preserve hash checks, running-game guards, verified backups and rollback behavior.
+- **regressions:** add a meaningful fixture or test for changed state/rules. use synthetic data; keep personal snapshots and saves out of commits.
+- **layout:** check at 538×468 CSS pixels, the Thor bottom-screen viewport.
+- **hidden content:** keep it clearly labelled and distinct from actual discovery/ownership.
+- **pull request:** describe the user-visible behavior, checks performed and compatibility limits.
 
-Core-file compatibility changes require actual device/game validation before they are marked supported. CI compilation alone does not certify a new firmware or game build.
+**new compatibility support:** core-file changes need actual device/game testing before they're marked supported. a successful CI build alone doesn't certify new firmware or game builds.
 
-Original-code contributions are submitted under this project's MIT License. Preserve all third-party notices and keep game content outside that license's scope.
+## license
+
+**original code:** contributions are submitted under this project's MIT license.
+
+**third-party content:** preserve the notices and keep game content outside the MIT license's scope.

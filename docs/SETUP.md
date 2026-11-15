@@ -1,62 +1,69 @@
-# Setup and maintenance
+# setup & maintenance
 
-## First installation
+[download the APK](https://github.com/gbppimentel-dev/underworld-companion/releases/latest) · [tested builds](COMPATIBILITY.md) · [back to the README](../README.md)
 
-1. Check the [supported build](COMPATIBILITY.md). Install Hades I through GameNative's standard Steam library and launch it once.
-2. Close Hades normally. Install the signed APK from this repository's [Releases](https://github.com/gbppimentel-dev/underworld-companion/releases).
-3. Open Underworld Companion. **Set Up Link** detects the supported game, verifies its files, creates backups and installs the local integration.
-4. Add or pin Hades's GameNative launch shortcut in Cocoon if it is not already listed.
-5. Open that **Hades entry's** options and choose **Use Companion → Underworld Companion**. Choose the bottom screen using Cocoon's display controls. Assigning a companion to the general GameNative app would apply to that app instead of this specific game.
-6. Start Hades normally from Cocoon. Select your save to enable personalized run/build/progress information.
+## first-time setup
 
-Android may ask you to permit APK installation from the app used to open the download. That is the normal Android sideloading step. The companion does not require a desktop installer, a Shizuku session or a companion account.
+1. **install Hades.** check the [supported build](COMPATIBILITY.md), install Hades I through GameNative's standard Steam library, and launch it once.
+2. **close the game.** quit Hades normally, then install the signed APK from [releases](https://github.com/gbppimentel-dev/underworld-companion/releases/latest).
+3. **link the companion.** open Underworld Companion and choose **Set Up Link**. it detects the supported game, verifies the files, creates backups and installs the local integration.
+4. **add Hades to Cocoon.** add or pin its GameNative launch shortcut if it isn't listed yet.
+5. **choose the bottom screen.** open that **Hades entry's** options → **Use Companion → Underworld Companion**, then choose the bottom screen with Cocoon's display controls. use the individual Hades shortcut so the pairing belongs to this game.
+6. **start playing.** launch Hades from Cocoon and select your save. your run, build and progress will appear automatically.
 
-## Update
+**Android install prompt:** you may need to allow APK installation from the app used to open the download. that's the usual Android sideloading step.
 
-Install the newer official APK in place. Keep the existing installation so Android preserves private plans and preferences. Official updates use the same signing certificate.
+**after setup:** the companion works offline. no desktop installer, USB debugging, Shizuku session or companion account needed on supported firmware. GameNative/Steam game access has its own requirements.
 
-If the bundled game link changes, close Hades and follow the repair prompt. The app does not replace game files during an active session.
+## updating the app
 
-## Repair
+**install over the existing app.** use the newer official APK to keep your plans and preferences. official updates use the same signing certificate; uninstalling first removes Android's private app data.
 
-Open **Progress → Options → Game Link & Setup**.
+**if the game link changes:** close Hades and follow the repair prompt. the app won't replace game files during an active session.
 
-- **Check Again** repeats local detection.
-- **Repair Link** reapplies the managed integration after the original game files have been restored, such as by Steam verification. Hades must be closed.
-- Unknown changes to the executable, room script or exporter are not overwritten. Resolve conflicting modifications before retrying.
+## checking or repairing the link
 
-The installer accepts the exact game hashes listed in [compatibility.json](../compatibility.json). A different game build needs a separately validated compatibility update; it cannot be enabled by bypassing the check.
+open **Progress → Options → Game Link & Setup**.
 
-## Remove
+- **Check Again:** repeats local detection.
+- **Repair Link:** reapplies the managed integration after original game files have been restored, such as by Steam verification. keep Hades closed.
+- **unknown modifications:** changes to the executable, room script or exporter aren't overwritten. resolve the conflicting modification before retrying.
+- **different game build:** the installer accepts the exact hashes in [compatibility.json](../compatibility.json). other builds need a separately tested compatibility update; there is no bypass.
 
-With Hades closed, choose **Remove Game Link** from the same maintenance screen. This restores the verified original executable/script and removes the managed game hook. Saves, companion plans and recovery copies of the original files are retained.
+## removing the link
 
-Remove the link before uninstalling the companion. Older manual installations without this installer's verified backup record are recognized when their known files match, but are not silently removed or adopted.
+1. **close Hades.** file changes are blocked while the game is running.
+2. **choose Remove Game Link** from the maintenance screen above. it restores the verified original executable/script and removes the managed hook.
+3. **uninstall the companion** afterward if you no longer want it.
 
-## Controls
+**what stays:** source saves, companion plans and recovery copies of original game files remain after removing the link. uninstalling the Android app afterward removes its private plans/preferences.
 
-| Input | Companion |
+**older manual installs:** known files can be recognized, but aren't silently removed or adopted without this installer's verified backup record.
+
+## controls
+
+| input | companion action |
 | --- | --- |
-| L1 / R1 | Previous / next main tab |
-| Arrows | Move through controls |
-| Left stick | Scroll |
-| A | Activate selected control |
-| B | Return to Run / leave a ready setup screen |
-| X | Refresh / repeat the setup check |
+| **L1 / R1** | previous / next main tab |
+| **Arrows** | move through controls |
+| **left stick** | scroll |
+| **A** | activate the selected control |
+| **B** | return to Run / leave a ready setup screen |
+| **X** | refresh / repeat the setup check |
 
-The live input display observes the built-in controller without grabbing it. Input focus between Thor screens remains under the device/launcher's normal controls.
+**live input display:** observes the built-in controller without grabbing it. switching input focus between Thor screens still uses the device/launcher's normal controls.
 
-## Common states
+## what the status means
 
-| State | Meaning |
+| app status | what's happening |
 | --- | --- |
-| Finding Your Way | Local installation check is running |
-| Ready to Set Up | Supported original files were found |
-| The Way Is Open | The managed game link is installed |
-| Close Hades First | A requested file-changing operation was blocked while the game is open |
-| Compatibility Check | Firmware access or game files do not match this release |
-| The Underworld Awaits | The game process is not running |
-| Choose Your Save | Hades is in its pre-save menu; old personalized data stays hidden |
-| Game Paused | The game reported its pause menu; build/progress research remains available |
+| **Finding Your Way** | checking the local installation |
+| **Ready to Set Up** | supported original game files found |
+| **The Way Is Open** | managed game link installed |
+| **Close Hades First** | a file-changing action was blocked while Hades is open |
+| **Compatibility Check** | firmware access or game files don't match this release |
+| **The Underworld Awaits** | the game process isn't running |
+| **Choose Your Save** | Hades is in its pre-save menu; old personalized data stays hidden |
+| **Game Paused** | the game reported its pause menu; build/progress research remains available |
 
-The APK works offline. A paused Hades Lua thread may stop producing new frames until the game resumes; retained values are labelled accordingly.
+**updates while paused:** Hades can pause its Lua thread, so new frames may stop until you resume. retained values are labelled accordingly.

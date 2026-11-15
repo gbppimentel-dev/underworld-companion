@@ -1,24 +1,28 @@
-# Build and release
+# building & releases
 
-## Toolchain
+[architecture](ARCHITECTURE.md) · [contributing](../CONTRIBUTING.md) · [back to the README](../README.md)
 
-- macOS or Linux; Windows developers can use a Linux environment such as WSL.
-- JDK 21, with `JAVA_HOME` set.
-- Android SDK platform 36 and build-tools 36.0.0, with `ANDROID_HOME` set.
-- Python 3.10 or newer; CI uses 3.12.
-- Node.js 22 or newer; CI uses 24.
+## what you'll need
 
-Build the APK:
+- **system:** macOS or Linux. on Windows, use a Linux environment such as WSL.
+- **Java:** JDK 21, with `JAVA_HOME` set.
+- **Android SDK:** platform 36 and build-tools 36.0.0, with `ANDROID_HOME` set.
+- **Python:** 3.10 or newer; CI uses 3.12.
+- **Node.js:** 22 or newer; CI uses 24.
+
+## build the APK
 
 ```sh
 python3 build.py
 ```
 
-The output is `dist/UnderworldCompanion-v1.12-unsigned.apk`. It is a compile-check artifact, not an installable release. The builder stages its bundled link payload from `live/` and `packaging/`; original game executables/scripts are not needed for a normal source build.
+**output:** `dist/UnderworldCompanion-v1.12-unsigned.apk`. this is an unsigned compile-check artifact; sign it before installing.
 
-## Sign a local build
+**included payload:** the builder stages the link from `live/` and `packaging/`. original game executables/scripts aren't needed for a normal source build.
 
-Keep the keystore outside the checkout. Supply passwords through environment variables rather than command-line values or source files:
+## sign a local build
+
+**keep the keystore outside the checkout.** supply passwords through environment variables instead of command-line values or source files:
 
 ```sh
 export UNDERWORLD_KEYSTORE=/path/outside/the/repository/release.jks
@@ -28,11 +32,11 @@ export UNDERWORLD_KEYSTORE_PASSWORD
 python3 build.py --keystore "$UNDERWORLD_KEYSTORE"
 ```
 
-`UNDERWORLD_KEY_PASSWORD` is optional when the key password differs from the store password. The builder invokes `apksigner` with environment-variable password references and verifies the signed APK.
+- **separate key password:** set `UNDERWORLD_KEY_PASSWORD` if it differs from the store password.
+- **verification:** the builder uses environment-variable password references for `apksigner`, then verifies the signed APK.
+- **official updates:** require the existing release signing certificate. a custom key can't update the official APK in place. the private official key isn't stored in GitHub or CI.
 
-Custom signing keys cannot update the official APK. Official updates must retain the existing release signing certificate. The private official key is not stored in GitHub or CI.
-
-## Tests
+## run the checks
 
 ```sh
 python3 -m pip install -r requirements-test.txt
@@ -44,31 +48,35 @@ python3 tests/portable-metadata.py
 python3 tests/publication-audit.py
 ```
 
-The installer tests substitute isolated directories, fixture bytes and procfs. They never connect to a device. The Lua tests use Lupa's Lua 5.2 runtime.
+**installer tests:** use isolated directories, fixture bytes and procfs substitutes. they don't connect to a device.
 
-Optional visual checks use a local Chrome DevTools endpoint and an assets HTTP server:
+**Lua tests:** use Lupa's Lua 5.2 runtime.
+
+### optional visual checks
+
+start an assets server and a separate Chrome profile with remote debugging:
 
 ```sh
 python3 -m http.server 8000 --bind 127.0.0.1 --directory assets
-# In another terminal, start a separate Chrome profile with remote debugging.
+# in another terminal, start a separate Chrome profile with remote debugging
 node tests/setup-ui.cjs 9222 8000
 ```
 
-The visual script sets a 538×468 viewport and writes screenshots under `build/review/`.
+**viewport:** 538×468 CSS pixels, matching the Thor bottom-screen layout. screenshots go under `build/review/`.
 
-## Rebuild the Windows capture launcher
+## rebuild the Windows capture launcher
 
-The repository includes the companion's small prebuilt launcher and its source. To rebuild it with Zig:
+the companion's small prebuilt launcher and its source are included. to rebuild with Zig:
 
 ```sh
 python3 live/build_launcher.py /path/to/zig
 ```
 
-Confirm the resulting binary, update its hash in `compatibility.json`, run the tests and validate the game integration before distributing it. The launcher is not the original Hades executable.
+**before sharing:** confirm the binary, update its hash in `compatibility.json`, run the checks and test the game integration. this launcher is the companion's own program, not the original Hades executable.
 
-## Refresh game-derived catalog/art
+## refresh the game catalog & art
 
-Committed catalog/art files allow a normal source build without extracting the game. Regeneration tools read a compatible local installation exported into the ignored `reference/` directory:
+the committed catalog/art allow a normal source build without extracting the game. regeneration reads a compatible local installation exported into the ignored `reference/` directory:
 
 ```sh
 python3 -m pip install -r requirements-art.txt
@@ -77,20 +85,24 @@ python3 extract_art.py
 python3 prepare_data.py
 ```
 
-`reference/` contains the relevant original Lua/SJSON data files and `GUI.pkg`; those originals are deliberately not committed. Catalog preparation creates the portrait-source lookup used by extraction; the final preparation step links the extracted images. Review game-derived changes and retain their separate third-party notices.
+- **local inputs:** relevant original Lua/SJSON files and `GUI.pkg` belong in `reference/`; those originals aren't committed.
+- **preparation order:** the first step creates the portrait-source lookup, extraction writes the images, and the final step links them.
+- **review:** check game-derived changes and retain their separate third-party notices.
 
-## Prepare a public release
+## prepare a release
 
-1. Run the tests and Android build.
-2. Validate changed runtime code/assets on the supported Thor/game configuration. Update the compatibility record and hardware-validation data only for checks actually performed.
-3. Produce and verify a signed APK with the official key.
-4. Package the validated APK:
+1. **run checks.** finish the tests and Android build.
+2. **test runtime changes.** use the supported Thor/game configuration. update compatibility and hardware-validation records only for checks actually performed.
+3. **sign the APK.** use the official key and verify the result.
+4. **package the tested APK.**
 
    ```sh
    python3 packaging/package_release.py --apk dist/UnderworldCompanion-v1.12.apk
    ```
 
-5. Review `CHANGELOG.md`, `docs/releases/v1.12.md`, the compatibility matrix and generated checksums.
-6. Tag the reviewed source commit and publish the signed APK, ZIP, compatibility JSON and checksum list using GitHub Releases.
+5. **review the notes.** check `CHANGELOG.md`, `docs/releases/v1.12.md`, the compatibility matrix, quick start and generated checksums.
+6. **publish.** tag the reviewed source commit and attach the signed APK, ZIP, compatibility JSON, release manifest and checksum list to GitHub Releases.
 
-The release packager verifies the complete signed-APK hash and its runtime payload against the recorded validation. It does not certify arbitrary new builds. CI has read-only repository permissions, runs tests and compiles an unsigned APK; it does not hold signing credentials or publish releases automatically.
+**packaging check:** verifies the complete signed-APK hash and runtime payload against recorded device validation. it doesn't certify arbitrary new builds.
+
+**CI:** has read-only repository permissions, runs tests and compiles an unsigned APK. it doesn't hold signing credentials or publish releases automatically.

@@ -1,23 +1,30 @@
-# Privacy
+# privacy
 
-Underworld Companion has no companion account, analytics, advertising SDK, remote server or internet permission. The WebView blocks network loads.
+[how it works](ARCHITECTURE.md) · [reporting issues](../CONTRIBUTING.md) · [back to the README](../README.md)
 
-## Local data used
+**everything stays local.** no companion account, analytics, advertising SDK, remote server or internet permission. the WebView blocks network loads.
 
-- The latest Hades telemetry frame and active profile/checkpoint.
-- Your run/build/progression values needed to display the companion.
-- Built-in controller events for the live input display.
-- The matching Hades entry and active-session duration from Cocoon, opened read-only.
-- Private companion preferences such as build targets, gift/shopping plans, tracked prophecies and hidden-content options.
+## what the app reads
 
-The bridge has privileged access through a supported AYN firmware service, but the bundled operations are fixed-purpose. The interface does not accept arbitrary commands or file paths. It does not request or read Steam credentials.
+- **game state:** the latest Hades frame and active profile/checkpoint.
+- **progress:** run, build and progression values used by the companion.
+- **controller input:** built-in controller events for the live input display.
+- **playtime:** the matching Hades entry and active-session duration from Cocoon, opened read-only.
+- **your preferences:** build targets, gift/shopping plans, tracked prophecies and hidden-content options in private app storage.
 
-## Files changed
+**firmware access:** the local bridge uses a supported privileged AYN service for fixed-purpose operations. the interface doesn't accept arbitrary commands or file paths, and doesn't request or read Steam credentials.
 
-Setup modifies the supported game executable/room-script entry points and adds the local exporter/launcher, retaining verified original backups. Runtime frames and companion copies are stored locally. The integration does not write source saves, change achievements or edit Cocoon's database.
+## what setup changes
 
-GameNative, Steam, Cocoon and Android have their own separate data handling and network behavior.
+- **game integration:** setup modifies supported executable/room-script entry points and adds the local exporter/launcher.
+- **backups:** verified original files are retained for removal and recovery.
+- **local copies:** runtime frames and companion copies stay on the device.
+- **source data:** the integration doesn't write source saves, change achievements or edit Cocoon's database.
 
-## Bug reports
+**other apps:** GameNative, Steam, Cocoon and Android have their own data handling and network behavior.
 
-Issue reports on this public repository are public. Share the version, exact message and relevant screenshot. Avoid account details, passwords, private save files and signing keys. There is no automatic diagnostic upload.
+## sharing a bug report
+
+- **public reports:** issues in this repository are public. share the app version, exact message and a relevant screenshot.
+- **private details:** leave out account details, passwords, private saves and signing keys.
+- **diagnostics:** there is no automatic upload.
