@@ -1,0 +1,30 @@
+name: Compatibility report
+description: Document a tested Thor, firmware, GameNative or game configuration.
+title: "[Compatibility] "
+labels: [compatibility]
+body:
+  - type: textarea
+    id: versions
+    attributes:
+      label: Exact versions
+      description: List the companion, Thor model/firmware, Android, GameNative, game distribution/version and Force SELinux setting.
+    validations:
+      required: true
+  - type: dropdown
+    id: result
+    attributes:
+      label: Result
+      options:
+        - Working
+        - Setup refused
+        - Link installed but live data missing
+        - Crash or other issue
+    validations:
+      required: true
+  - type: textarea
+    id: checks
+    attributes:
+      label: Checks performed and messages
+      description: Describe setup, live data, controller input, repair/removal and any exact error. Do not upload game binaries or saves.
+    validations:
+      required: true

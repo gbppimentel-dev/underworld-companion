@@ -1,0 +1,83 @@
+UNDERWORLD COMPANION — THOR RELEASE
+1.12 | gbppimentel-dev
+
+WHAT THIS IS
+A fan-made second-screen companion for Hades I running through GameNative on
+AYN Thor. It includes the Run dashboard, boon/build assistance and completion
+trackers, plus the first-launch installer for the local live-data connection.
+
+DEVICE VALIDATION
+First-launch setup, verified backups, removal, reinstall, repair, running-game
+protection, controller observation, playtime and actual Hades live data have been
+checked on an AYN Thor running Android13, firmware1.0.0.377, GameNative1.4.0 and
+Windows x64 Hadesv1.38290. The original16 save/profile files were unchanged by the
+installer round trip. Other firmware builds are not yet independently validated.
+
+REQUIREMENTS
+- AYN Thor, primary Android user, with the supported AYN firmware service.
+  Verified with the stock Force SELinux default (Off). Enforcing mode and other
+  firmware are not validated. The app does not change that security setting.
+- Your own Windows x64 Hades I installation in GameNative's standard Steam
+  library. This release accepts the exact tested executable/script checksums.
+  Other builds, modified core files, GOG and Hades II are not supported here.
+- Cocoon for automatic dual-screen companion launching. Without that assignment,
+  Android cannot know which game should launch this companion.
+
+FIRST-TIME SETUP
+1. Install Hades through GameNative. Launch it once, then close the game normally.
+2. Install UnderworldCompanion-v1.12.apk on the Thor. Android may ask you
+   to allow installation from the app you used to open the APK.
+3. Open Underworld Companion and choose Set Up Link. The app finds the supported
+   game, verifies its original files, backs them up and installs its game link.
+   Keep Hades closed while this runs.
+4. In Cocoon, use the Hades game entry/launch shortcut from GameNative. Add or
+   pin that shortcut first if Hades is not listed. Open Hades's options, choose
+   Use Companion, select Underworld Companion, and choose the bottom screen.
+   Assign it to Hades's entry rather than the general GameNative app entry.
+5. Launch Hades normally from Cocoon. Select a save. The companion should leave
+   its waiting/loading screen and show your actual state. Menus, conversations,
+   rewards and runs are detected automatically.
+
+After both apps are installed, the game link works offline. No PC, USB debugging,
+Shizuku setup, companion account or internet connection is needed by this build.
+GameNative/Steam's own game access requirements are separate.
+
+IF THE LINK NEEDS ATTENTION
+Open Progress > Options > Game Link & Setup.
+- Check Again: reruns local detection.
+- Repair Link: with Hades closed, reapplies the bundled integration after game
+  file verification. Unrecognized changes made by another mod are not overwritten.
+- Remove Game Link: with Hades closed, restores the original executable/script
+  from verified backups. Use this before uninstalling the companion. Saves and
+  companion plans are preserved; recovery copies of the original files remain.
+
+Unsupported files/firmware produce a compatibility message, without patching
+the game. This release intentionally has no force-install override.
+
+EXISTING MANUAL INSTALLS
+The original development integration is recognized if its known files match.
+It is not silently adopted or removed without this installer's verified backup
+record. Existing plans/preferences are preserved by an in-place APK update with
+the same package and signing key. Do not uninstall to update.
+
+PRIVACY AND CONTENTS
+The app uses the AYN firmware service for its fixed-purpose installer and local
+Hades-data bridge. It reads the live Hades frame/current checkpoint, built-in
+controller input and the matching Cocoon Hades playtime entry. It does not edit
+saves, unlock achievements, alter gameplay values or write to Cocoon's database.
+The APK has no internet permission. Your own plans stay in private app storage.
+
+The package includes no original Hades executable, user saves, personal run
+snapshots, account details or signing keystore. Game-derived UI art/catalog data
+and the companion's own launcher/exporter are bundled for offline use.
+This is an independent fan companion. Hades game branding/art remains credited
+to Supergiant Games. Included fonts retain their bundled OFL notices.
+
+UPDATES / BUG REPORTS
+Install a newer signed APK in place. There is no automatic online updater.
+For a bug report, include the companion version, Thor firmware version,
+GameNative version, the exact screen/message and what you were doing. Screenshots
+help. Never send a Steam password or signing key.
+
+Checksums for this bundle are in SHA256SUMS.txt. Validation details and the
+supported game checksums are recorded in release-manifest.json.

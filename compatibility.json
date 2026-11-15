@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "application": {
+    "name": "Underworld Companion",
+    "package": "dev.gbppimentel.hades",
+    "version": "1.12",
+    "versionCode": 17,
+    "minAndroidApi": 30,
+    "primaryAndroidUserOnly": true
+  },
+  "toolchain": {
+    "androidPlatform": 36,
+    "androidBuildTools": "36.0.0",
+    "java": 21,
+    "node": 24,
+    "python": "3.12"
+  },
+  "validatedConfigurations": [
+    {
+      "release": "v1.12",
+      "status": "device-tested",
+      "device": "AYN Thor",
+      "android": "13",
+      "androidApi": 33,
+      "firmware": "Thor_V1.0.0.377_20260206_165408_user",
+      "gameNative": "1.4.0",
+      "gameNativeVersionCode": 24,
+      "game": "Hades I",
+      "gameVersion": "1.38290",
+      "distribution": "Steam",
+      "architecture": "Windows x64",
+      "steamAppId": 1145360,
+      "forceSELinux": "Off (stock default; never changed by the app)",
+      "originalExecutableSha256": "fd13c422e2001145a30411630b7f5399d37e3c0f38e8f7e7eed22ff38f7ea97f",
+      "originalRoomManagerSha256": "ca379fe0708af778007aef929822e4cfe8cf3a47dd2a3d37bf57e582ddb1b924"
+    }
+  ],
+  "payload": {
+    "launcherSha256": "27fb735170793a8ab26068c8801d8dca6990b1fb60636e3ecddf68e290dcdb03"
+  },
+  "unverified": [
+    "Other Thor firmware builds",
+    "Other GameNative versions",
+    "Enforcing SELinux mode"
+  ],
+  "unsupported": [
+    "Hades II",
+    "GOG and nonmatching game executables",
+    "Modified RoomManager.lua without a managed backup",
+    "Android secondary users",
+    "Emulated console versions of Hades"
+  ]
+}

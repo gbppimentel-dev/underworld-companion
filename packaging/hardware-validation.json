@@ -1,0 +1,34 @@
+{
+  "status": "passed on development Thor",
+  "validatedAppVersion": "1.12-beta.3",
+  "runtimePayloadSha256": "8289d37989e3123460cb6c415e792cfb8df89526366be58166179d53258cde3c",
+  "device": {
+    "model": "AYN Thor",
+    "android": "13 / API33",
+    "firmware": "Thor_V1.0.0.377_20260206_165408_user",
+    "gameNative": "1.4.0 / code24",
+    "hades": "Windows x64 v1.38290"
+  },
+  "checks": [
+    "first launch from cleared app data and verified original game files",
+    "setup through the APK UI, managed backups and GameNative file ownership",
+    "managed removal restores exact original executable and script",
+    "reinstall and repair after simulated game-file verification",
+    "running-game removal guard leaves executable/script hashes unchanged",
+    "all16 save/profile hashes unchanged by installer round trip",
+    "legacy global bridge/metadata isolated while private bundled bridge runs",
+    "real Odin A/Start events observed by bundled passive reader",
+    "Cocoon playtime read using discovered game ID",
+    "real Hades Main Menu and loaded profile state",
+    "source/companion frame match including room,HP,timer,pause state",
+    "live sequence advanced across a two-second resume/pause test",
+    "original user plans/visibility restored and verified",
+    "final signed1.12 APK installed; managed link, current paused run and original preferences verified"
+  ],
+  "limits": [
+    "One physical Thor validated; other firmware versions still require compatibility checks.",
+    "Cocoon companion assignment remains a normal one-time user step."
+  ],
+  "finalInstalledVersion": "1.12 / code17",
+  "finalApkSha256": "76e5e4105a46bde33c33a5ee6a3578bfb54a4b01a517f63384aa963f93aa0ef3"
+}
