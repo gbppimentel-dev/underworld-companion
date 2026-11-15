@@ -1,70 +1,107 @@
 # Underworld Companion
 
-[![Release](https://img.shields.io/github/v/release/gbppimentel-dev/underworld-companion)](https://github.com/gbppimentel-dev/underworld-companion/releases/latest)
-[![Checks](https://github.com/gbppimentel-dev/underworld-companion/actions/workflows/ci.yml/badge.svg)](https://github.com/gbppimentel-dev/underworld-companion/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/code-MIT-blue.svg)](LICENSE)
+[![release](https://img.shields.io/github/v/release/gbppimentel-dev/underworld-companion)](https://github.com/gbppimentel-dev/underworld-companion/releases/latest)
+[![checks](https://github.com/gbppimentel-dev/underworld-companion/actions/workflows/ci.yml/badge.svg)](https://github.com/gbppimentel-dev/underworld-companion/actions/workflows/ci.yml)
+[![license: MIT](https://img.shields.io/badge/code-MIT-blue.svg)](LICENSE)
 
-An offline, second-screen companion for **Hades I on AYN Thor**, running through GameNative. Follow your run, discover boon routes and track completion while the game stays on the other screen.
+a second-screen companion for Hades I on AYN Thor, running through GameNative. follow your run, find boon routes and track completion while the game stays on the top screen. everything runs locally, including offline.
 
-**[Download the signed APK](https://github.com/gbppimentel-dev/underworld-companion/releases/latest)** · [Setup](docs/SETUP.md) · [Compatibility](docs/COMPATIBILITY.md) · [Report a bug](https://github.com/gbppimentel-dev/underworld-companion/issues/new/choose)
+[download the APK](https://github.com/gbppimentel-dev/underworld-companion/releases/latest) · [setup](docs/SETUP.md) · [compatibility](docs/COMPATIBILITY.md) · [report a bug](https://github.com/gbppimentel-dev/underworld-companion/issues/new/choose)
 
-## What it does
+## what it does
 
-- **Live run dashboard:** health, chamber, timer, resources, weapon/aspect, keepsake, revives and God Mode resistance.
-- **Build assistance:** automatic Duo/Legendary routes that prioritize missing discoveries and adapt to your current boons and occupied slots.
-- **Contextual offers:** switches to boon, Pom, hammer and reward guidance when choices appear in the game.
-- **People and gifts:** large transparent character art, relationship goals, gift costs, keepsakes and Codex progress during conversations.
-- **Completion tracking:** Fated List, weapons and hidden aspects, Mirror, Contractor, keepsakes, companions, bounties, Codex, fish and shopping goals.
-- **Run-aware phases:** distinct loading, save selection, House, run and pause states. A fresh launch does not display the previous run as current.
-- **Controller support:** physical navigation and a passive live input display with Thor button colors.
-- **Local setup:** the APK includes game-link installation, verified backups, repair and removal. No separate desktop setup is required.
+- live run dashboard — health, chamber, timer, resources, weapon/aspect, keepsake, revives and God Mode resistance.
+- build help — automatic Duo/Legendary routes that prioritize missing discoveries and adapt to your current boons and occupied slots.
+- boon choices — switches to boon, Pom, hammer and reward guidance when choices appear in the game.
+- people and gifts — large transparent character art, relationship goals, gift costs, keepsakes and Codex progress during conversations.
+- completion tracking — Fated List, weapons and hidden aspects, Mirror, Contractor, keepsakes, companions, bounties, Codex, fish and shopping goals.
+- different game states — loading, save selection, House, run and pause views. opening the game again won't show the previous run as current.
+- controller support — physical navigation and a passive live input display with Thor button colors.
+- setup from the app — game-link installation, verified backups, repair and removal are included in the APK. no separate desktop setup needed.
 
-Run data refreshes about twice per second; completion data refreshes about every four seconds while the game is running. The app has **no internet permission**, account requirement, analytics or online updater.
+run data refreshes about twice per second; completion data refreshes about every four seconds while the game is running. the app has no internet permission, account requirement, analytics or online updater.
 
-## Preview
+## screenshots
 
-| Conversation context | Progress research |
+Hades on top, companion on the bottom. click any mockup to see both screens at full size. some views contain progression spoilers.
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="docs/images/thor-run.png"><img src="docs/images/thor-run.png" width="460" alt="AYN Thor mockup with a Hades fountain chamber above the companion run dashboard"></a><br>
+      <b>during a run</b><br>
+      health, chamber, loadout, resources and your next boon route, all in one view.
+    </td>
+    <td width="50%" valign="top">
+      <a href="docs/images/thor-boon-choice.png"><img src="docs/images/thor-boon-choice.png" width="460" alt="AYN Thor mockup comparing Demeter's three boon offers with matching companion guidance"></a><br>
+      <b>when a boon appears</b><br>
+      the same choices and rarities below, with possible Duo/Legendary routes and a Details button.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="docs/images/thor-conversation.png"><img src="docs/images/thor-conversation.png" width="460" alt="AYN Thor mockup with Poseidon speaking in Hades and his relationship and gift goals in the companion"></a><br>
+      <b>while talking to someone</b><br>
+      what they need next, gift goals, bond requirements, keepsake and Codex progress.
+    </td>
+    <td width="50%" valign="top">
+      <a href="docs/images/thor-codex.png"><img src="docs/images/thor-codex.png" width="460" alt="AYN Thor mockup with Hades above the companion's Codex completion tracker"></a><br>
+      <b>checking your progress</b><br>
+      browse the Codex and other completion trackers without leaving the game.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="docs/images/thor-paused.png"><img src="docs/images/thor-paused.png" width="460" alt="AYN Thor mockup showing the Hades pause menu and matching Game Paused companion view"></a><br>
+      <b>taking a break</b><br>
+      the companion recognizes the pause menu and keeps your build and research within reach.
+    </td>
+    <td width="50%" valign="top">
+      <a href="docs/images/thor-save-selection.png"><img src="docs/images/thor-save-selection.png" width="460" alt="AYN Thor mockup with the Hades main menu above the companion's Choose Your Save state"></a><br>
+      <b>before choosing a save</b><br>
+      a waiting state instead of old run data. your build and progress appear after selecting a save.
+    </td>
+  </tr>
+</table>
+
+the device frame is an illustration around real Hades captures. run screens were captured in the same fountain chamber about a minute apart; pause and pre-save views are device captures. conversation and Codex views use saved game data rendered in the current UI. the boon-choice view is a UI preview with the captured offers and rarities; its route advice is illustrative.
+
+## install
+
+1. install your own Windows x64 Steam copy of Hades I in GameNative. open the game once, then close it.
+2. download and install `UnderworldCompanion-v1.12.apk` from [releases](https://github.com/gbppimentel-dev/underworld-companion/releases/latest).
+3. open Underworld Companion and choose **Set Up Link**. keep Hades closed during setup.
+4. in Cocoon, use Hades's GameNative launch shortcut. open its options, choose **Use Companion**, select **Underworld Companion**, and choose the bottom screen.
+5. launch Hades normally and select your save.
+
+the link works offline after installation. no PC, USB debugging or Shizuku session needed on supported firmware. GameNative and Steam's own game-access requirements are separate.
+
+[setup and maintenance](docs/SETUP.md) covers updates, repair and removal.
+
+## tested build
+
+| component | tested with |
 | --- | --- |
-| ![Conversation view with character art and relationship progress](docs/images/conversation.png) | ![Compact Codex page with balanced category filters](docs/images/codex.png) |
-
-Preview screens use demonstration data. Some views contain progression spoilers.
-
-## Install
-
-1. Install your own **Windows x64 Steam copy of Hades I** in GameNative. Open the game once, then close it.
-2. Download and install `UnderworldCompanion-v1.12.apk` from [Releases](https://github.com/gbppimentel-dev/underworld-companion/releases/latest).
-3. Open Underworld Companion and choose **Set Up Link**. Keep Hades closed during setup.
-4. In Cocoon, use Hades's GameNative launch shortcut. Open its options, choose **Use Companion**, select **Underworld Companion**, and choose the bottom screen.
-5. Launch Hades normally and select your save.
-
-The link works offline after installation. No PC, USB debugging or Shizuku session is needed on supported firmware. GameNative and Steam's own game-access requirements are separate.
-
-See [Setup and maintenance](docs/SETUP.md) for updates, repair and removal.
-
-## Supported build
-
-| Component | Validated configuration |
-| --- | --- |
-| Device | AYN Thor, primary Android user |
+| device | AYN Thor, primary Android user |
 | Android | 13 / API 33 |
-| Firmware | `1.0.0.377` — full build recorded in [compatibility.json](compatibility.json) |
+| firmware | `1.0.0.377` — full build in [compatibility.json](compatibility.json) |
 | GameNative | `1.4.0` / version code `24` |
-| Game | Hades I, Steam Windows x64, `1.38290` |
-| Firmware access | Stock **Force SELinux: Off** configuration; the app does not change it |
+| game | Hades I, Steam Windows x64, `1.38290` |
+| firmware access | stock **Force SELinux: Off** configuration; the app does not change it |
 
-The installer checks the original executable and `RoomManager.lua` against known hashes before changing them. Other firmware/game builds are **unverified**, and Hades II, GOG builds, emulated console editions and unrecognized core-file modifications are not supported by this release. There is no force-install override.
+the installer checks the original executable and `RoomManager.lua` against known hashes before changing them. other firmware/game builds are unverified. Hades II, GOG builds, emulated console editions and unrecognized core-file modifications aren't supported by this release. there is no force-install override.
 
-Only one physical Thor configuration has been validated. The [compatibility matrix](docs/COMPATIBILITY.md) distinguishes tested, unverified and unsupported configurations.
+so far, this has been tested on one physical Thor configuration. the [compatibility matrix](docs/COMPATIBILITY.md) separates tested, unverified and unsupported configurations.
 
-## How the game link works
+## how the game link works
 
-The installer preserves the original game executable and room script, adds a local Lua exporter, and places a small stdout-capture launcher in front of the original executable. A fixed-purpose AYN firmware bridge copies the current frame/checkpoint into the companion's private storage.
+the installer keeps the original game executable and room script, adds a local Lua exporter, and puts a small stdout-capture launcher in front of the original executable. a fixed-purpose AYN firmware bridge copies the current frame/checkpoint into the companion's private storage.
 
-It does not edit saves, unlock achievements, change gameplay values or write to Cocoon's database. Controller observation is passive. [Architecture](docs/ARCHITECTURE.md) and [Privacy](docs/PRIVACY.md) describe the files and permissions involved.
+it doesn't edit saves, unlock achievements, change gameplay values or write to Cocoon's database. controller observation is passive. [architecture](docs/ARCHITECTURE.md) and [privacy](docs/PRIVACY.md) cover the files and permissions involved.
 
-## Development
+## building
 
-The Android app uses Java and a bundled HTML/CSS/JavaScript interface. No Gradle dependency download is needed for the app build.
+the Android app uses Java and a bundled HTML/CSS/JavaScript interface. no Gradle dependency download needed for the app build.
 
 ```sh
 python3 -m pip install -r requirements-test.txt
@@ -76,14 +113,14 @@ python3 tests/portable-metadata.py
 python3 build.py
 ```
 
-Set `JAVA_HOME` to JDK 21 and `ANDROID_HOME` to an SDK containing Android platform 36 and build-tools 36.0.0. The default build produces an **unsigned development artifact**. Installable, signed packages are distributed through Releases.
+set `JAVA_HOME` to JDK 21 and `ANDROID_HOME` to an SDK containing Android platform 36 and build-tools 36.0.0. the default build produces an unsigned development artifact. installable, signed packages are in releases.
 
-[Build and signing instructions](docs/BUILDING.md) · [Contributing](CONTRIBUTING.md) · [Release history](CHANGELOG.md)
+[build and signing instructions](docs/BUILDING.md) · [contributing](CONTRIBUTING.md) · [release history](CHANGELOG.md)
 
-## Credits and license
+## credits & license
 
-Created by **[gbppimentel-dev](https://github.com/gbppimentel-dev)**.
+made by [gbppimentel-dev](https://github.com/gbppimentel-dev).
 
-Original companion code is available under the [MIT License](LICENSE). Hades game art, branding and derived catalog content remain third-party material and are **not** relicensed under MIT. Font licenses and other notices are listed in [Third-party notices](THIRD_PARTY_NOTICES.md).
+original companion code is under the [MIT license](LICENSE). Hades game art, branding and derived catalog content remain third-party material and aren't relicensed under MIT. font licenses and other notices are in [third-party notices](THIRD_PARTY_NOTICES.md).
 
-This is an unofficial fan companion, independent of [Supergiant Games](https://www.supergiantgames.com/games/hades/), AYN, GameNative and Cocoon. A separately installed, compatible copy of Hades is required.
+this is an unofficial fan companion, independent of [Supergiant Games](https://www.supergiantgames.com/games/hades/), AYN, GameNative and Cocoon. you'll need your own compatible copy of Hades.
