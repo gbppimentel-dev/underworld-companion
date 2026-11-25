@@ -17,7 +17,7 @@
   },
   "validatedConfigurations": [
     {
-      "release": "v1.12",
+      "release": "v1.12-icon-refresh",
       "status": "device-tested",
       "device": "AYN Thor",
       "android": "13",

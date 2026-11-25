@@ -2,6 +2,7 @@
 import argparse
 import hashlib
 import json
+import re
 from pathlib import Path
 import shutil
 import subprocess
@@ -36,13 +37,19 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--apk', required=True, type=Path)
     parser.add_argument('--output', type=Path)
+    parser.add_argument('--release-tag', help='Optional distribution revision, such as v1.12-icon-refresh.')
     args = parser.parse_args()
     manifest = ET.parse(BASE / 'AndroidManifest.xml').getroot()
     version = manifest.attrib[ANDROID + 'versionName']
-    name = f'UnderworldCompanion-v{version}'
+    release_tag = args.release_tag or f'v{version}'
+    if not re.fullmatch(r'v' + re.escape(version) + r'(?:-[a-z0-9][a-z0-9.-]*)?', release_tag):
+        parser.error('Release tag must match the APK version, optionally followed by a revision suffix.')
+    name = f'UnderworldCompanion-{release_tag}'
     apk = args.apk.resolve()
     validation = json.loads((BASE / 'packaging/hardware-validation.json').read_text())
     compatibility = json.loads((BASE / 'compatibility.json').read_text())
+    if validation.get('releaseTag') and validation['releaseTag'] != release_tag:
+        parser.error('Release tag must match the validated distribution revision.')
     assert validation['status'].startswith('passed'), 'Hardware validation is required.'
     assert sha256(apk) == validation['finalApkSha256'], 'APK differs from the validated signed release.'
     assert runtime_digest(apk) == validation['runtimePayloadSha256'], 'Runtime payload has not been validated.'
@@ -57,7 +64,7 @@ def main():
         for filename, key in [('HadesLauncher.exe', 'LAUNCHER_SHA'),
                               ('ThorLive.lua', 'LIVE_SHA'), ('ThorCatalog.lua', 'CATALOG_SHA')]:
             assert hashlib.sha256(archive.read('assets/link/' + filename)).hexdigest() == release_conf[key]
-    destination = (args.output or BASE / 'dist' / f'release-v{version}').resolve()
+    destination = (args.output or BASE / 'dist' / f'release-{release_tag}').resolve()
     destination.mkdir(parents=True, exist_ok=True)
     stage = destination / name
     stage.mkdir(exist_ok=True)
@@ -73,7 +80,7 @@ def main():
     (stage / 'validation.json').write_text(json.dumps(validation, indent=2) + '\n')
     commit = subprocess.run(['git', 'rev-parse', 'HEAD'], cwd=BASE, capture_output=True, text=True)
     release = {
-        'name': 'Underworld Companion', 'version': version,
+        'name': 'Underworld Companion', 'version': version, 'releaseTag': release_tag,
         'versionCode': int(manifest.attrib[ANDROID + 'versionCode']),
         'package': manifest.attrib['package'],
         'sourceRepository': 'https://github.com/gbppimentel-dev/underworld-companion',
@@ -82,7 +89,7 @@ def main():
         'validatedConfiguration': compatibility['validatedConfigurations'][0],
         'internetPermission': False, 'includesPersonalData': False,
     }
-    release_manifest = destination / f'release-manifest-v{version}.json'
+    release_manifest = destination / f'release-manifest-{release_tag}.json'
     release_manifest.write_text(json.dumps(release, indent=2) + '\n')
     shutil.copy2(release_manifest, stage / 'release-manifest.json')
     contents = sorted(path for path in stage.iterdir() if path.name != 'SHA256SUMS.txt')
@@ -91,9 +98,9 @@ def main():
     with zipfile.ZipFile(bundle, 'w', zipfile.ZIP_DEFLATED) as archive:
         for path in sorted(stage.iterdir()):
             archive.write(path, arcname=name + '/' + path.name)
-    matrix = destination / f'compatibility-v{version}.json'
+    matrix = destination / f'compatibility-{release_tag}.json'
     shutil.copy2(stage / 'compatibility.json', matrix)
-    write_checksums(destination / f'SHA256SUMS-v{version}.txt',
+    write_checksums(destination / f'SHA256SUMS-{release_tag}.txt',
                     [signed, bundle, matrix, release_manifest])
     print(f'Verified release assets: {destination}')
 

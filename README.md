@@ -71,7 +71,7 @@ Hades on top, companion on the bottom. click any mockup to see both screens at f
 ## install
 
 1. **install Hades.** install your own Windows x64 Steam copy of Hades I in GameNative. open the game once, then close it.
-2. **install the companion.** download and install `UnderworldCompanion-v1.12.apk` from [releases](https://github.com/gbppimentel-dev/underworld-companion/releases/latest).
+2. **install the companion.** download and install `UnderworldCompanion-v1.12-icon-refresh.apk` from [releases](https://github.com/gbppimentel-dev/underworld-companion/releases/latest).
 3. **link the game.** open Underworld Companion and choose **Set Up Link**. keep Hades closed during setup.
 4. **pair it in Cocoon.** use Hades's GameNative launch shortcut. open its options, choose **Use Companion**, select **Underworld Companion**, and choose the bottom screen.
 5. **start playing.** launch Hades normally and select your save.
@@ -102,7 +102,7 @@ Hades on top, companion on the bottom. click any mockup to see both screens at f
 - **[how it works](docs/ARCHITECTURE.md):** the local game link and data flow.
 - **[privacy](docs/PRIVACY.md):** what the app reads and stores.
 - **[building](docs/BUILDING.md):** source builds, signing, tests and release packaging.
-- **[release notes](docs/releases/v1.12.md):** downloads, changes and checks for v1.12.
+- **[release notes](docs/releases/v1.12-icon-refresh.md):** downloads and checks for the current v1.12 icon refresh.
 
 ## how the game link works
 

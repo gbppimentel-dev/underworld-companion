@@ -1,6 +1,6 @@
 # security
 
-**supported release:** v1.12 on the configuration in [compatibility](docs/COMPATIBILITY.md).
+**supported release:** v1.12 icon refresh on the configuration in [compatibility](docs/COMPATIBILITY.md).
 
 ## reporting a vulnerability
 

@@ -1,0 +1,42 @@
+{
+  "status": "passed installed icon revision comparison",
+  "releaseTag": "v1.12-icon-refresh",
+  "validatedAppVersion": "1.12",
+  "finalInstalledVersion": "1.12 / code17",
+  "checkedOn": "2026-11-25",
+  "runtimePayloadSha256": "c1650952e0bebd1da118cd6f110ea1a80f24cc50fb1485481763fd3c7f665877",
+  "finalApkSha256": "3f7743e337803a41f25c70bdc6f48b72605b884810723e58170b071180bb47d3",
+  "signerCertificateSha256": "6a58366a5e5391e18d43af8f6951baec0eb14f54c7f9b3afa1103eb27edd4684",
+  "iconDimensions": [
+    512,
+    512
+  ],
+  "iconDecodedRgbaSha256": "229140834af202c3e7cb4ae5da545ab4881d00d572c9d563c14adff2f9bb2b7a",
+  "device": {
+    "model": "AYN Thor",
+    "android": "13 / API33",
+    "firmware": "Thor_V1.0.0.377_20260206_165408_user",
+    "gameNative": "1.4.0 / code24",
+    "hades": "Windows x64 v1.38290"
+  },
+  "baselineValidation": "docs/validation-v1.12.json",
+  "checks": [
+    "read installed Android version, code, path and APK SHA-256 using USB debugging",
+    "copied only the installed APK; no app-private preferences, profiles or saves collected",
+    "verified matching signing certificates on installed and original public APKs",
+    "original-public versus installed APK: code and bundled assets identical; only icon and compiled resource table changed",
+    "public source rebuilt unsigned with Android SDK 36 and JDK 21",
+    "source rebuild matches installed manifest, DEX, resource table and every bundled file except lossless icon PNG compression",
+    "decoded 512x512 icon pixels match exactly between source rebuild and installed APK",
+    "exact already-signed installed APK retained for distribution; no resigning or app installation performed",
+    "node tests/ui-state.cjs passed",
+    "python3 tests/asset-audit.py passed",
+    "python3 tests/portable-metadata.py passed",
+    "release packaging rejects mismatched versions, unsafe tags and an unvalidated revision"
+  ],
+  "limits": [
+    "Android version remains 1.12 / code17; the GitHub tag and filename identify the distribution revision.",
+    "No installer/removal/repair/gameplay checks repeated for this icon-only change; unchanged-code baseline is in the v1.12 validation record.",
+    "One physical Thor; other firmware/game configurations remain unverified."
+  ]
+}

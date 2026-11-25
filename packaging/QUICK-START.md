@@ -1,10 +1,12 @@
 # Underworld Companion
 
-**v1.12 · gbppimentel-dev**
+**v1.12 icon refresh · gbppimentel-dev**
 
 an offline second-screen companion for Hades I on AYN Thor through GameNative. includes the run dashboard, boon/build help, completion trackers and setup for the local game link.
 
 [full setup guide](https://github.com/gbppimentel-dev/underworld-companion/blob/main/docs/SETUP.md) · [tested builds](https://github.com/gbppimentel-dev/underworld-companion/blob/main/docs/COMPATIBILITY.md) · [screenshots](https://github.com/gbppimentel-dev/underworld-companion#screenshots)
+
+**icon refresh:** this download includes the newer icon already installed on the development Thor. the Android version remains v1.12 / code 17; the app code and game link are unchanged. it can be installed over an existing v1.12 install with the same certificate.
 
 ## requirements
 
@@ -16,7 +18,7 @@ an offline second-screen companion for Hades I on AYN Thor through GameNative. i
 ## first-time setup
 
 1. **install Hades.** use GameNative's Steam library, launch the game once, then close it normally.
-2. **install the companion.** open `UnderworldCompanion-v1.12.apk` on the Thor. Android may ask you to allow installation from the app used to open the file.
+2. **install the companion.** open `UnderworldCompanion-v1.12-icon-refresh.apk` on the Thor. Android may ask you to allow installation from the app used to open the file.
 3. **link the game.** open Underworld Companion → **Set Up Link**. it finds the supported installation, verifies original files, creates backups and installs the local link. keep Hades closed.
 4. **pair it in Cocoon.** add or pin Hades's GameNative launch shortcut if needed. open that Hades entry's options → **Use Companion → Underworld Companion**, then choose the bottom screen. pair with Hades's individual entry, rather than the general GameNative app.
 5. **start playing.** launch Hades from Cocoon and choose your save. the companion detects your run, menus, conversations and rewards automatically.

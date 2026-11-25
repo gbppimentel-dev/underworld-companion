@@ -6,6 +6,7 @@
 
 | release | APK | status |
 | --- | --- | --- |
+| **[v1.12 icon refresh](https://github.com/gbppimentel-dev/underworld-companion/releases/tag/v1.12-icon-refresh)** | `UnderworldCompanion-v1.12-icon-refresh.apk` | current icon revision, matched to the installed Thor build |
 | **[v1.12](https://github.com/gbppimentel-dev/underworld-companion/releases/tag/v1.12)** | `UnderworldCompanion-v1.12.apk` | tested on the configuration below |
 
 **other builds:** there aren't verified APK variants for other firmware or game distributions yet. renaming the APK won't change compatibility.
@@ -37,6 +38,10 @@
 **repair and removal:** also check the managed backup record and installed-file hashes.
 
 ## what was checked
+
+**icon refresh:** the installed Thor had newer launcher artwork under the same Android version (v1.12 / code 17). this release syncs that icon and keeps the existing code, signing certificate and Android version. see the [icon revision checks](validation-v1.12-icon-refresh.json).
+
+**baseline checks:** the following integration checks were performed for v1.12 and apply to the unchanged code:
 
 - **installer:** cleared companion data, restored original files, APK-native setup, verified backups, removal, reinstall and repair.
 - **file protection:** changes blocked while Hades is running; source save/profile files unchanged during installer operations.

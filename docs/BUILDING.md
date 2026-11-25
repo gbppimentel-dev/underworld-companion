@@ -89,6 +89,8 @@ python3 prepare_data.py
 - **preparation order:** the first step creates the portrait-source lookup, extraction writes the images, and the final step links them.
 - **review:** check game-derived changes and retain their separate third-party notices.
 
+**distribution revisions:** `--release-tag` can add a revision suffix while retaining the APK’s actual Android version. the current icon refresh publishes the existing signed, installed v1.12 / code 17 APK.
+
 ## prepare a release
 
 1. **run checks.** finish the tests and Android build.
@@ -97,7 +99,7 @@ python3 prepare_data.py
 4. **package the tested APK.**
 
    ```sh
-   python3 packaging/package_release.py --apk dist/UnderworldCompanion-v1.12.apk
+   python3 packaging/package_release.py --apk dist/UnderworldCompanion-v1.12-icon-refresh.apk --release-tag v1.12-icon-refresh
    ```
 
 5. **review the notes.** check `CHANGELOG.md`, `docs/releases/v1.12.md`, the compatibility matrix, quick start and generated checksums.

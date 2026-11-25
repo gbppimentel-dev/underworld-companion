@@ -1,5 +1,12 @@
 # changelog
 
+## [1.12-icon-refresh] — 2026-11-25
+
+- **app icon:** sync the Hades/Zagreus artwork and guide badge already installed on the development Thor.
+- **public source:** replace the older icon wrapper with the exact installed PNG. the Java/WebView code, game link and installer are unchanged.
+- **download:** publish the already-signed installed APK with the original certificate. Android still reports v1.12 / code 17; the GitHub tag/filename distinguishes this icon revision.
+- **checks:** source rebuild code/resources and decoded icon pixels compared with the installed APK; no installer/removal/gameplay checks repeated for this icon-only change. see the patch validation record and original v1.12 baseline.
+
 ## [1.12] — 2026-11-15
 
 first public release for the tested AYN Thor / GameNative / Hades I configuration.
@@ -30,3 +37,5 @@ first public release for the tested AYN Thor / GameNative / Hades I configuratio
 **compatibility:** other firmware/game builds remain unverified. see [compatibility](docs/COMPATIBILITY.md).
 
 [1.12]: https://github.com/gbppimentel-dev/underworld-companion/releases/tag/v1.12
+
+[1.12-icon-refresh]: https://github.com/gbppimentel-dev/underworld-companion/releases/tag/v1.12-icon-refresh
