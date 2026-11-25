@@ -1,5 +1,8 @@
 # Underworld Companion
 
+<img src="res/drawable/icon.png" alt="Companion app icon" width="112">
+
+**Icon refresh:** [download build 18](https://github.com/gbppimentel-dev/underworld-companion/releases/tag/v1.12-icons.1) · [details](docs/ICON_REFRESH.md). Original game artwork with a rounded teal frame and bottom-left document badge.
 [![release](https://img.shields.io/github/v/release/gbppimentel-dev/underworld-companion)](https://github.com/gbppimentel-dev/underworld-companion/releases/latest)
 [![checks](https://github.com/gbppimentel-dev/underworld-companion/actions/workflows/ci.yml/badge.svg)](https://github.com/gbppimentel-dev/underworld-companion/actions/workflows/ci.yml)
 [![license: MIT](https://img.shields.io/badge/code-MIT-blue.svg)](LICENSE)

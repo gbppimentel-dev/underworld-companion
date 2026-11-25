@@ -4,7 +4,7 @@
     "name": "Underworld Companion",
     "package": "dev.gbppimentel.hades",
     "version": "1.12",
-    "versionCode": 17,
+    "versionCode": 18,
     "minAndroidApi": 30,
     "primaryAndroidUserOnly": true
   },

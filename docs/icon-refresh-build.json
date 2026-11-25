@@ -1,0 +1,13 @@
+{
+  "app": "hades",
+  "oldVersionCode": 17,
+  "newVersionCode": 18,
+  "iconEntry": "res/drawable/icon.png",
+  "changedEntries": [
+    "AndroidManifest.xml",
+    "res/drawable/icon.png"
+  ],
+  "certificateSha256": "6a58366a5e5391e18d43af8f6951baec0eb14f54c7f9b3afa1103eb27edd4684",
+  "apkSha256": "af1fa681ec6f412121367577bd05fe21de322dcb46647070c3bcfceeb88b467f",
+  "codeAssetsLibrariesUnchanged": true
+}
