@@ -2,16 +2,15 @@
 
 <img src="res/drawable/icon.png" alt="Companion app icon" width="112">
 
-**Icon refresh:** [download build 18](https://github.com/gbppimentel-dev/underworld-companion/releases/tag/v1.12-icons.1) · [details](docs/ICON_REFRESH.md). Original game artwork with a rounded teal frame and bottom-left document badge.
 [![release](https://img.shields.io/github/v/release/gbppimentel-dev/underworld-companion)](https://github.com/gbppimentel-dev/underworld-companion/releases/latest)
 [![checks](https://github.com/gbppimentel-dev/underworld-companion/actions/workflows/ci.yml/badge.svg)](https://github.com/gbppimentel-dev/underworld-companion/actions/workflows/ci.yml)
 [![license: MIT](https://img.shields.io/badge/code-MIT-blue.svg)](LICENSE)
 
-**a second-screen companion for Hades I on AYN Thor**, running through GameNative. follow your run, find boon routes and track completion while the game stays on the top screen. everything runs locally, including offline.
+**A second-screen companion for Hades I on AYN Thor**, running through GameNative. Follow your run, find boon routes and track completion while the game stays on the top screen. Everything runs locally, including offline.
 
 [download the APK](https://github.com/gbppimentel-dev/underworld-companion/releases/latest) · [setup](docs/SETUP.md) · [compatibility](docs/COMPATIBILITY.md) · [report a bug](https://github.com/gbppimentel-dev/underworld-companion/issues/new/choose)
 
-## what it does
+## What It Does
 
 - **live run dashboard:** health, chamber, timer, resources, weapon/aspect, keepsake, revives and God Mode resistance.
 - **build help:** automatic Duo/Legendary routes that prioritize missing discoveries and adapt to your current boons and occupied slots.
@@ -26,7 +25,7 @@
 
 **offline:** no internet permission, companion account, analytics or online updater.
 
-## screenshots
+## Screenshots
 
 Hades on top, companion on the bottom. click any mockup to see both screens at full size. some views contain progression spoilers.
 
@@ -71,7 +70,7 @@ Hades on top, companion on the bottom. click any mockup to see both screens at f
 
 **about the mockups:** these use AYN’s actual Thor product photo with screen content placed over its displays. run screens were captured in the same fountain chamber about a minute apart; pause and pre-save views are device captures. conversation and Codex views use saved game data rendered in the current UI. the boon-choice view is a UI preview with the captured offers and rarities; its route advice is illustrative.
 
-## install
+## Install
 
 1. **install Hades.** install your own Windows x64 Steam copy of Hades I in GameNative. open the game once, then close it.
 2. **install the companion.** download and install `UnderworldCompanion-v1.12-icon-refresh.apk` from [releases](https://github.com/gbppimentel-dev/underworld-companion/releases/latest).
@@ -83,7 +82,7 @@ Hades on top, companion on the bottom. click any mockup to see both screens at f
 
 [setup and maintenance](docs/SETUP.md) covers updates, repair and removal.
 
-## tested build
+## Tested Build
 
 | component | tested with |
 | --- | --- |
@@ -98,7 +97,7 @@ Hades on top, companion on the bottom. click any mockup to see both screens at f
 
 **test scope:** so far, this has been tested on one physical Thor configuration. the [compatibility matrix](docs/COMPATIBILITY.md) separates tested, unverified and unsupported configurations.
 
-## docs
+## Docs
 
 - **[setup & maintenance](docs/SETUP.md):** installation, updates, repair, removal and controls.
 - **[compatibility](docs/COMPATIBILITY.md):** tested versions, file hashes and other builds.
@@ -107,13 +106,13 @@ Hades on top, companion on the bottom. click any mockup to see both screens at f
 - **[building](docs/BUILDING.md):** source builds, signing, tests and release packaging.
 - **[release notes](docs/releases/v1.12-icon-refresh.md):** downloads and checks for the current v1.12 icon refresh.
 
-## how the game link works
+## How The Game Link Works
 
 the installer keeps the original game executable and room script, adds a local Lua exporter, and puts a small stdout-capture launcher in front of the original executable. a fixed-purpose AYN firmware bridge copies the current frame/checkpoint into the companion's private storage.
 
 it doesn't edit saves, unlock achievements, change gameplay values or write to Cocoon's database. controller observation is passive. [architecture](docs/ARCHITECTURE.md) and [privacy](docs/PRIVACY.md) cover the files and permissions involved.
 
-## building
+## Building
 
 the Android app uses Java and a bundled HTML/CSS/JavaScript interface. no Gradle dependency download needed for the app build.
 
@@ -131,10 +130,24 @@ python3 build.py
 
 [build and signing instructions](docs/BUILDING.md) · [contributing](CONTRIBUTING.md) · [release history](CHANGELOG.md)
 
-## credits & license
+## Credits & License
 
 **made by:** [gbppimentel-dev](https://github.com/gbppimentel-dev).
 
 original companion code is under the [MIT license](LICENSE). Hades game art, branding and derived catalog content remain third-party material and aren't relicensed under MIT. font licenses and other notices are in [third-party notices](THIRD_PARTY_NOTICES.md).
 
 this is an unofficial fan companion, independent of [Supergiant Games](https://www.supergiantgames.com/games/hades/), AYN, GameNative and Cocoon. you'll need your own compatible copy of Hades.
+
+## Artwork Updates
+
+**Icon refresh:** [download build 18](https://github.com/gbppimentel-dev/underworld-companion/releases/tag/v1.12-icons.1) · [details](docs/ICON_REFRESH.md). Original game artwork with a rounded teal frame and bottom-left document badge.
+
+## Repository Guide
+
+| Path | Purpose |
+| --- | --- |
+| [src/](src/) | Native Android host |
+| [assets/](assets/) | Bundled companion UI and reference data |
+| [live/](live/) | Game-link exporter and setup components |
+| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Architecture and local data flow |
+| [docs/PRIVACY.md](docs/PRIVACY.md) | Permissions and data handling |
