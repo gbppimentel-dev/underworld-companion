@@ -151,3 +151,7 @@ this is an unofficial fan companion, independent of [Supergiant Games](https://w
 | [live/](live/) | Game-link exporter and setup components |
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Architecture and local data flow |
 | [docs/PRIVACY.md](docs/PRIVACY.md) | Permissions and data handling |
+
+## AI-Assisted Development
+
+I use AI agents and coding assistants to help build, debug, and document parts of this project. My workflow includes setting requirements, providing context and prompts, reviewing changes, and iterating on the results. Existing upstream and third-party credits still apply.
